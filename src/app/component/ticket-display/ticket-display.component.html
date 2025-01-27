@@ -1,0 +1,23 @@
+<div class="text-center">
+  <h2 class="text-2xl font-semibold mb-4">Ticket Pool Summary</h2>
+
+  <p class="text-lg mb-2">System Status: {{ systemStatus }}</p>
+  <p class="text-lg mb-2">Active Users: {{ activeUsers }}</p>
+  <p class="text-lg mb-2">Active Vendors: {{ activeVendors }}</p>
+  <p class="text-lg mb-2">Ticket Sold Count: {{ ticketCount }}</p>
+  <p class="text-lg mb-4">Available Ticket Slots in the ticketPool: {{ availableTicket }}</p>
+
+
+  <div class="flex justify-center">
+    <ngx-charts-pie-chart
+      [view]="[700, 500]"
+      [results]="pieData"
+      [legend]="true"
+      [labels]="true"
+      [doughnut]="false"
+      [explodeSlices]="false"
+      [gradient]="true"
+      [animations]="false">
+    </ngx-charts-pie-chart>
+  </div>
+</div>

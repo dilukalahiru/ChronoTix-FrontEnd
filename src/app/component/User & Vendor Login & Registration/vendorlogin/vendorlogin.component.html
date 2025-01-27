@@ -1,0 +1,56 @@
+<div class="login-container max-w-sm mx-auto p-6 bg-white rounded-lg shadow-lg mt-10">
+  <h2 class="text-2xl font-bold text-center mb-4">Vendor Login</h2>
+  
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-4">
+    
+    <!-- Username Field -->
+    <div class="form-group">
+      <label for="username" class="block mb-2 text-sm font-medium text-gray-700">Username</label>
+      <input
+        id="username"
+        type="text"
+        formControlName="username"
+        placeholder="Enter your username"
+        class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600"
+        required
+        aria-describedby="usernameError"
+      />
+      <div 
+        class="text-red-600 text-xs mt-1"
+        id="usernameError" 
+        *ngIf="loginForm.get('username')?.invalid && loginForm.get('username')?.touched">
+        Username must be at least 3 characters long.
+      </div>
+    </div>
+
+    <!-- Password Field -->
+    <div class="form-group">
+      <label for="password" class="block mb-2 text-sm font-medium text-gray-700">Password</label>
+      <input
+        id="password"
+        type="password"
+        formControlName="password"
+        placeholder="Enter your password"
+        class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600"
+        required
+        aria-describedby="passwordError"
+      />
+      <div 
+        class="text-red-600 text-xs mt-1"
+        id="passwordError" 
+        *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+        Password must be at least 6 characters long.
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="loginForm.invalid" class="w-full py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-all">
+      Login
+    </button>
+  </form>
+</div>
+
+<!-- Navigation Components -->
+<div>
+  <app-home-button />
+  <app-vendor-register />
+</div>

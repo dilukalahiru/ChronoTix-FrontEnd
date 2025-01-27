@@ -1,0 +1,43 @@
+<app-header></app-header>
+
+<main>
+  <main class="container mx-auto p-6 space-y-8">
+    <!-- Hero Section -->
+    <section class="hero bg-gradient-to-r from-indigo-500 to-purple-600 p-10 rounded-lg shadow-lg text-white">
+      <div class="text-center space-y-6">
+        <h2 class="text-4xl font-bold tracking-tight">Experience Live Music Like Never Before</h2>
+        <p class="text-lg">Join us for an unforgettable concert. Book your tickets today!</p>
+        <button 
+          class="bg-white text-indigo-600 py-2 px-4 rounded-full hover:bg-gray-200 transition duration-300"
+          (click)="exploreEvents()"
+        >
+          Explore Event Details
+        </button>
+      </div>
+    </section>
+  
+    <!-- Event List -->
+    <div class="bg-white p-6 rounded-lg shadow-md">
+      <app-events></app-events>
+    </div>
+  
+    <!-- Features Section -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-white p-6 rounded-lg shadow-md text-center space-y-4">
+        <h3 class="text-2xl font-bold">Easy Booking</h3>
+        <p class="text-gray-600">Book tickets with just a few clicks.</p>
+      </div>
+      <div class="bg-white p-6 rounded-lg shadow-md text-center space-y-4">
+        <h3 class="text-2xl font-bold">Event Management</h3>
+        <p class="text-gray-600">Organize and manage event details effortlessly.</p>
+      </div>
+      <div class="bg-white p-6 rounded-lg shadow-md text-center space-y-4">
+        <h3 class="text-2xl font-bold">Secure Platform</h3>
+        <p class="text-gray-600">Your personal data is protected.</p>
+      </div>
+    </section>
+
+  <!-- Footer -->
+  <app-footer></app-footer>
+
+</main>

@@ -1,0 +1,23 @@
+<div class="log-container bg-white p-6 rounded-lg shadow-md ml-10 mr-10 mt-10">
+  <h3 class="text-2xl font-bold text-indigo-600 mb-4">System Logs</h3>
+  
+  <!-- Error message display -->
+  <div *ngIf="errorMessage" class="error-message text-red-600 mb-4">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Logs List -->
+  <div class="logs-wrapper">
+    <ul class="logs-list space-y-2">
+      <li *ngFor="let log of logs" class="log-item p-2 bg-gray-100 rounded-md">
+        {{ log }}
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- Action Buttons -->
+<div class="flex space-x-4 mt-6 justify-center">
+  <app-home-button  />
+  <app-logout/>
+</div>

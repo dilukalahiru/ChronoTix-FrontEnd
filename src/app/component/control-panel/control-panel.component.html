@@ -1,0 +1,59 @@
+<div class="control-panel bg-white p-6 rounded-lg shadow-lg">
+  <h3 class="text-xl font-semibold text-indigo-600 mb-4">System Control Panel</h3>
+  <p class="mb-4">Status: <strong class="uppercase text-gray-800">{{ systemStatus }}</strong></p>
+
+  <!-- User Inputs -->
+  <div class="input-container mb-6">
+    <label for="noOfVendors" class="block text-gray-700 font-medium">Number of Vendors:</label>
+    <input
+      id="noOfVendors"
+      type="text"
+      [(ngModel)]="noOfVendors"
+      (input)="checkInputs()"
+      placeholder="Enter number of vendors"
+      class="w-full border border-gray-300 p-3 rounded-md mt-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+    />
+    <label for="noOfUsers" class="block text-gray-700 font-medium mt-4">Number of Users:</label>
+    <input
+      id="noOfUsers"
+      type="text"
+      [(ngModel)]="noOfUsers"
+      (input)="checkInputs()"
+      placeholder="Enter number of users"
+      class="w-full border border-gray-300 p-3 rounded-md mt-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+    />
+    <div *ngIf="errorMessage" class="error-message text-red-600 mt-2 text-sm">
+      {{ errorMessage }}
+    </div>
+  </div>
+
+  <!-- Buttons -->
+  <div class="flex space-x-4 mt-6">
+    <button
+      class="bg-indigo-600 text-white px-6 py-3 rounded-md hover:bg-indigo-700 disabled:bg-indigo-300"
+      [disabled]="systemStatus === 'running'"
+      (click)="startSystem()"
+    >
+      Start System
+    </button>
+    <button
+      class="bg-red-600 text-white px-6 py-3 rounded-md hover:bg-red-700 disabled:bg-red-300"
+      [disabled]="systemStatus === 'stopped'"
+      (click)="stopSystem()"
+    >
+      Stop System
+    </button>
+    <button
+      class="bg-gray-500 text-white px-6 py-3 rounded-md hover:bg-gray-600 disabled:bg-gray-300"
+      [disabled]="isLoading"
+      (click)="resetInpt()"
+    >
+      Reset
+    </button>
+  </div>
+
+  <!-- Loading Indicator -->
+  <div *ngIf="isLoading" class="loading-indicator text-center mt-4 text-gray-600">
+    <span>Processing...</span>
+  </div>
+</div>

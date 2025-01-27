@@ -1,0 +1,67 @@
+/* Event Container */
+.event-container {
+    padding: 20px;
+    max-width: 1200px;
+    margin: auto;
+    text-align: center;
+  }
+  
+  /* Carousel */
+  .carousel {
+    margin-bottom: 30px;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  
+  .carousel-inner img {
+    height: 500px;
+    object-fit: cover;
+  }
+  
+  /* Event Details */
+  .event-details {
+    background: #f8f9fa;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    text-align: left;
+  }
+  
+  .event-details h2 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  
+  .event-details p {
+    font-size: 18px;
+    margin: 8px 0;
+  }
+  
+  /* Ticket Booking */
+  .ticket-booking {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+  }
+  
+  .ticket-booking h2 {
+    margin-bottom: 15px;
+  }
+  
+  .ticket-booking button {
+    background: #007bff;
+    color: white;
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  
+  .ticket-booking button:hover {
+    background: #0056b3;
+  }
+
+  
+  

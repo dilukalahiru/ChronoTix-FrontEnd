@@ -1,0 +1,56 @@
+<h2 class="text-2xl font-bold text-center mb-6 mt-20">User Registration Page</h2>
+
+<form (ngSubmit)="onSubmit()" #registrationForm="ngForm" class="flex flex-col max-w-xs mx-auto p-6 border rounded-lg shadow-md space-y-4">
+  
+  <!-- Name Input with Validation -->
+  <label class="flex flex-col">
+    <span class="mb-1">Name:</span>
+    <input type="text" [(ngModel)]="user.name" name="name" required class="p-2 border rounded" #name="ngModel">
+    <div *ngIf="name.invalid && (name.dirty || name.touched)" class="text-red-600 text-xs mt-1">
+      Name is required.
+    </div>
+  </label>
+
+  <!-- Username Input with Validation -->
+  <label class="flex flex-col">
+    <span class="mb-1">Username:</span>
+    <input type="text" [(ngModel)]="user.username" name="username" required class="p-2 border rounded" #username="ngModel">
+    <div *ngIf="username.invalid && (username.dirty || username.touched)" class="text-red-600 text-xs mt-1">
+      Username is required.
+    </div>
+  </label>
+  
+  <!-- Email Input with Validation -->
+  <label class="flex flex-col">
+    <span class="mb-1">Email:</span>
+    <input type="email" [(ngModel)]="user.email" name="email" required email class="p-2 border rounded" #email="ngModel">
+    <div *ngIf="email.invalid && (email.dirty || email.touched)" class="text-red-600 text-xs mt-1">
+      A valid email is required.
+    </div>
+  </label>
+  
+  <!-- Password Input with Validation -->
+  <label class="flex flex-col">
+    <span class="mb-1">Password:</span>
+    <input type="password" [(ngModel)]="user.password" name="password" required minlength="6" class="p-2 border rounded" #password="ngModel">
+    <div *ngIf="password.invalid && (password.dirty || password.touched)" class="text-red-600 text-xs mt-1">
+      Password must be at least 6 characters long.
+    </div>
+  </label>
+  
+  <!-- Confirm Password Input with Custom Validation -->
+  <label class="flex flex-col">
+    <span class="mb-1">Re-enter Password:</span>
+    <input type="password" [(ngModel)]="user.repassword" name="repassword" required class="p-2 border rounded" #repassword="ngModel">
+    <div *ngIf="repassword.invalid && (repassword.dirty || repassword.touched)" class="text-red-600 text-xs mt-1">
+      Please confirm your password.
+    </div>
+    <div *ngIf="user.password !== user.repassword && repassword.dirty && repassword.touched" class="text-red-600 text-xs mt-1">
+      Passwords do not match.
+    </div>
+  </label>
+
+  <button type="submit" [disabled]="registrationForm.invalid" class="mt-4 bg-indigo-600 text-white py-2 px-4 rounded hover:bg-indigo-700 transition-all">Register</button>
+</form>
+
+<app-home-button class="mb-4 flex justify-center" />

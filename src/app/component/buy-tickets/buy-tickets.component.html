@@ -1,0 +1,27 @@
+<div class="add-ticket-container p-6 bg-white shadow-md rounded-lg">
+  <h3 class="text-red-500 text-2xl font-bold mb-4">Buy Tickets</h3>
+
+  <form [formGroup]="addTicketForm" (ngSubmit)="buyTickets()" class="space-y-4">
+    <div class="form-group">
+      <label for="ticketCount" class="block text-gray-700 font-semibold mb-2">Number of Tickets:</label>
+      <input
+        id="ticketCount"
+        type="number"
+        formControlName="ticketCount"
+        placeholder="Enter the number of tickets"
+        class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-red-500"
+      />
+    </div>
+
+    <button 
+      type="submit" 
+      [disabled]="!addTicketForm.valid" 
+      class="px-6 py-2 bg-red-600 text-white font-semibold rounded-md hover:bg-red-700 disabled:opacity-50"
+    >
+      Buy Tickets
+    </button>
+  </form>
+
+  <p class="status-message text-gray-600 mt-4">{{ statusMessage }}</p>
+</div>
+
