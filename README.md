@@ -1,6 +1,33 @@
-# Project
+# ChronoTix FrontEnd
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.11.
+## Description
+ChronoTix is a front-end application designed to manage and display time-related data efficiently. This project is built using modern web technologies to ensure a smooth and responsive user experience.
+
+## Installation
+To install and run this project locally, follow these steps:
+
+1. Clone the repository:
+    ```bash
+    git clone https://github.com/yourusername/ChronoTix-FrontEnd.git
+    ```
+2. Navigate to the project directory:
+    ```bash
+    cd ChronoTix-FrontEnd
+    ```
+3. Install the dependencies:
+    ```bash
+    npm install
+    ```
+
+## Usage
+To start the development server, run:
+```bash
+npm start
+```
+This will launch the application in your default web browser. You can now start developing and testing your application.
+
+## License
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for more details.
 
 ## Development server
 
